@@ -1,7 +1,11 @@
-# Pinned to the versions the deposited results were produced with.
-numpy>=1.26,<3
-pandas>=2.2,<4
-scipy>=1.11,<2
-matplotlib>=3.8,<4
-pyarrow>=15
-rdkit>=2024.3
+# Pinned to the exact versions the deposited figures, tables and derived data
+# in this release were produced with.  The one artefact that is sensitive to
+# the pin is figures/fig_04_effort.png: a different matplotlib renders the same
+# plot with different anti-aliasing, so the file is visually identical but not
+# byte-identical.  Install these versions to reproduce the deposit byte for byte.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+pyarrow==26.0.1
+rdkit==2026.9.3

@@ -398,8 +398,18 @@ def pfas_set():
         print(f"  [{rule}] n = {len(s)}")
         print(f"     rho(records) = {rr[0]:+.3f} (p={rr[1]:.3g})   "
               f"rho(species) = {rs[0]:+.3f} (p={rs[1]:.3g})")
-        print(f"     partial(species|records) = {p1:+.3f}   "
-              f"partial(records|species) = {p2:+.3f}")
+        # When the two exposures rank the substances identically, the partial's
+        # denominator is sqrt((1-r^2)(1-r^2)) with r = 1 to floating point, so
+        # the quotient is set by rounding noise and changes between library
+        # versions.  Report the degeneracy instead of a number that is not
+        # identified; no manuscript quantity is taken from this line.
+        _rx = stats.spearmanr(s.ls, s.lr)[0]
+        if 1.0 - abs(_rx) < 1e-9:
+            print("     partial not identified: species and records rank the "
+                  f"{len(s)} substances identically")
+        else:
+            print(f"     partial(species|records) = {p1:+.3f}   "
+                  f"partial(records|species) = {p2:+.3f}")
     print("  So the manuscript is not 'backwards' on its own data: n = 13 cannot")
     print("  separate the channels.  The correction is one of SPECIFICATION --")
     print("  an SSD's sample size is its species count -- demonstrated at n = 1,175.")

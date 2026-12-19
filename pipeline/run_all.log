@@ -671,7 +671,7 @@ judgement     4
   duration-filtered (r10)            n=  5  rho=-0.600  p=0.2848
   [r10] n = 5
      rho(records) = -0.600 (p=0.285)   rho(species) = -0.600 (p=0.285)
-     partial(species|records) = +0.025   partial(records|species) = +0.025
+     partial not identified: species and records rank the 5 substances identically
   So the manuscript is not 'backwards' on its own data: n = 13 cannot
   separate the channels.  The correction is one of SPECIFICATION --
   an SSD's sample size is its species count -- demonstrated at n = 1,175.
