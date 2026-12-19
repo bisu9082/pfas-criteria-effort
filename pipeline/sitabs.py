@@ -371,10 +371,10 @@ def s1to5():
         "\\newcommand{\\hazN}{%s}\n" % f"{next(r[1] for r in rows if r[0]==5):,}",
     ])
     lines=[r"\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{2.4pt}",
-     r"\caption{Controlling a mediator against controlling a confounder. The depth-equalised minimum is taken from a random half of each chemical's records and the control estimated from the held-out half, over 40 independent splits. It is the exact expectation of the minimum of $k$ records drawn without replacement, not a single realisation. Because each chemical is split in two, a chemical enters at depth $k$ only if it carries at least $2k$ records, so $n$ here is smaller at a given $k$ than in Fig.~5B, where no split is taken and the requirement is $k$ records. Conditioning on the within-chemical spread, a descendant of testing effort, removes the association; conditioning on an independently estimated hazard level leaves \hazShareLo{} to \hazShareHi{}\,\% of the total, depending on the depth $k$, with every interval excluding zero.}",
+     r"\caption{Controlling a mediator against controlling a confounder. The depth-equalised minimum is taken from a random half of each chemical's records and the control estimated from the held-out half, over 40 independent splits. It is the exact expectation of the minimum of $k'$ records drawn without replacement, not a single realisation. The depth is written $k'$ rather than $k$ because it is not the quantity of Fig.~5B: each chemical is split in two, so a chemical enters at depth $k'$ only if it carries at least $2k'$ records, and $n$ here is smaller at a given depth than in Fig.~5B, where no split is taken and a chemical enters at depth $k$ on $k$ records. Conditioning on the within-chemical spread, a descendant of testing effort, removes the association; conditioning on an independently estimated hazard level leaves \hazShareLo{} to \hazShareHi{}\,\% of the total, depending on the depth $k'$, with every interval excluding zero.}",
      r"\label{tab:s5}",
      r"\begin{tabular}{rrrrrrr}\toprule",
-     r"$k$ & $n$ & total $\rho$ & $\mid$ spread (mediator) & $\mid$ hazard & 95\,\% CI & split s.d.\\\midrule"]
+     r"$k'$ & $n$ & total $\rho$ & $\mid$ spread (mediator) & $\mid$ hazard & 95\,\% CI & split s.d.\\\midrule"]
     for k,N,t_,ps,ph,lo,hi,frac,sdsp in rows:
         lines.append(f"{k} & {N:,} & ${t_:+.3f}$ & ${ps:+.3f}$ & ${ph:+.3f}$ & "
                      f"$[{lo:+.3f},\\,{hi:+.3f}]$ & {sdsp:.3f}\\\\")
