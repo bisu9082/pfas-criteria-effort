@@ -21,7 +21,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 import os as _os
-V = _os.path.dirname(_os.path.abspath(__file__))
+V = _os.environ.get("DERIVED_OUT", _os.path.join(
+    _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "derived"))
 OUT = _os.environ.get("PAPER_OUT", _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "figures"))
 
 S = list(csv.DictReader(open(f"{V}/substances_r10.csv")))
