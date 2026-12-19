@@ -7,6 +7,9 @@ CODE = _os.environ.get("CODE_DIR",
 # compiled PDFs, which are not part of the deposited repository.
 PAPER = _os.environ.get("PAPER_DIR", _os.path.join(
     _os.path.dirname(CODE), "manuscript"))
+# Derived CSVs are written by run_all.py to <repo>/derived, not beside the code.
+DERIVED = _os.environ.get("DERIVED_OUT", _os.path.join(
+    _os.path.dirname(CODE), "derived"))
 sys.path.insert(0, CODE)
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
@@ -236,7 +239,7 @@ chk("no AF 100 on producer-only data",
     not len(_dv[(_dv.route=="chronic") & (_dv.AF_tgd==100)
                 & (_dv.chronic_tl_names=="producer")])
     and says(r"factor-100 row\s+names its taxon"))
-_L = pd.read_csv(CODE + "/ladder_r10.csv")
+_L = pd.read_csv(DERIVED + "/ladder_r10.csv")
 chk("no AF 100 on producer-only in the C6' pool",
     not int(((_L.AF_C6_prime==100) & (_L.tlnames_C6_prime=="producer")).sum()))
 # the water-side result must be untouched by the factor correction
@@ -490,7 +493,7 @@ for n, key in [(1, "lead"), (2, "census"), (3, "official"),
 # that every substance lands somewhere and that no criterion falls outside the
 # axis the generator chooses.
 import csv as _csv
-_S = list(_csv.DictReader(open(CODE + "/substances_r10.csv")))
+_S = list(_csv.DictReader(open(DERIVED + "/substances_r10.csv")))
 def _crit(x):
     if x["C6_prime"]:
         return 10 ** float(x["C6_prime"]) * 1e6 / float(x["AF_C6_prime"])
@@ -937,8 +940,18 @@ chk("abstract gives the mechanism its own magnitude",
     r"\rarEffect" in _at, "the within-chemical effect size is missing")
 chk("the title no longer makes support the explanation of the magnitude",
     "evidential support, not measured concentration" not in MAIN)
+# The title was reframed for a different journal: it now names the governing
+# quantity directly instead of the derivation clause the earlier title used.
+# The check follows the title rather than pinning the old wording, and it also
+# requires the station consequence to be macro-fed so it cannot go stale.
+_ttl = re.search(r"\\title\{(.+?)\}\s*\n\s*\n", MAIN, re.S)
+_ttl = _ttl.group(1) if _ttl else ""
 chk("the title states what the census shows",
-    says(r"which derivation the evidence admits"))
+    re.search(r"[Ss]pecies coverage", _ttl) is not None
+    and "governs" in _ttl
+    and r"\stDiff" in _ttl and r"\stTotal" in _ttl,
+    "the title must name species coverage as the governing quantity and carry "
+    "the station consequence through macros rather than literals")
 # the rarefaction magnitude must be macro-fed and match the generator
 _rm = dict(re.findall(r"\\newcommand\{\\([a-zA-Z]+)\}\{([^}]*)\}",
                       open(PAPER + "/si_rob_numbers.tex").read()))
