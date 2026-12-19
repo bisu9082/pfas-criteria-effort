@@ -752,8 +752,15 @@ _VARIANT_FAMILIES = [
     ("distinct tests",        r"\b218\d\b",       "2182"),
     ("block share",           r"\b54\.\d\b",      "54.3"),
 ]
+# Identifier fields carry digit strings that are not quantities: an ORCID
+# such as 0000-0002-7738-8424 contains "7738", which the criterion-span
+# family reads as a variant of 7389.  Strip the fields whose contents are
+# identifiers rather than prose, and scan the rest.  Title, abstract and
+# body all stay under audit.
+_MAIN_PROSE = re.sub(r"\\fntext\[[^\]]*\]\{ORCID:[^}]*\}", "",
+                     re.sub(r"\\ead\{[^}]*\}", "", MAIN))
 for _lab, _fam, _canon in _VARIANT_FAMILIES:
-    _hits = sorted(set(re.findall(_fam, MAIN)))
+    _hits = sorted(set(re.findall(_fam, _MAIN_PROSE)))
     chk(f"no variant of the {_lab} in main.tex",
         _hits == [_canon],
         f"found {_hits}, expected only {[_canon]}")
